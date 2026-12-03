@@ -1,0 +1,35 @@
+{
+  "name": "aquaforecast-krs",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --webpack -H 127.0.0.1",
+    "build": "next build --webpack",
+    "start": "next start -H 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint app components lib scripts tests",
+    "test": "node --test tests/*.test.mjs",
+    "test:e2e": "playwright test",
+    "simulate:iot": "node --env-file-if-exists=.env.local scripts/simulate-iot.mjs",
+    "sync:data": "node --env-file-if-exists=.env.local scripts/sync-data.mjs",
+    "reset:demo": "node data/demo/reset.mjs",
+    "validate:history": "node scripts/validate-history.mjs"
+  },
+  "dependencies": {
+    "fast-xml-parser": "^5.5.0",
+    "fflate": "^0.8.2",
+    "jspdf": "^4.2.0",
+    "lucide-react": "^0.577.0",
+    "next": "^16.2.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.0",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "^16.2.0",
+    "typescript": "^5.9.3"
+  }
+}

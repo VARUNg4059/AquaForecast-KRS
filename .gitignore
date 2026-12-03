@@ -1,0 +1,11 @@
+node_modules/
+.next/
+.runtime/
+.env*
+!.env.example
+firmware/**/config.h
+tsconfig.tsbuildinfo
+test-results/
+playwright-report/
+*.log
+.next-e2e/

@@ -1,0 +1,9 @@
+# Deployment
+
+Use Node 24 with node:sqlite support. Install with npm ci. On a persistent VM run npm run build and npm start. The start script binds loopback. Terminate TLS in a reverse proxy, configure forwarding carefully and supply OPERATOR_TOKEN and distinct physical/simulated device credentials. Use a supervised process with a single persistent writable working directory. Copy .env.example to .env.local and set the needed variables. The server must be restarted after changes.
+
+For hosted planning storage, run supabase/migrations in numeric order with a database owner in the Supabase SQL editor. Set SUPABASE_URL to the project origin and SUPABASE_SERVICE_ROLE_KEY to its server-side credential. Keep the key on the host. Check /api/health and verify an import followed by a planning-mode read. Enable database backups, protect the runtime directory and back up SQLite via its backup tooling or while the process is stopped.
+
+The complete application requires durable local storage for IoT, ledger and source cache. Use a persistent Node host. A stateless Vercel function would require moving those paths to durable shared storage before using it as an ingestion host. Sites static hosting cannot execute the Node SQLite backend.
+
+Schedule npm run sync:data with the application's working directory on the same host. Use a scheduler no more frequently than the weather adapter TTL. Alternatively POST /api/data/sync with a CRON_SECRET bearer over HTTPS. Place concurrency, request size and request-rate limits at the reverse proxy. Run integration and browser tests before updating. To use the hardware, configure a valid HTTPS receiver URL and trust root per firmware documentation.
