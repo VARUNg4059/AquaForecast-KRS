@@ -53,3 +53,5 @@ Browser tests use Microsoft Edge on Windows. On Linux install Playwright Chromiu
 See [forecasting method](docs/FORECASTING_METHOD.md), [API reference](docs/API_DOCUMENTATION.md), [data sources](docs/DATA_SOURCES.md), [database setup](docs/DATABASE.md), [hardware setup](docs/HARDWARE_SETUP.md), [deployment](docs/DEPLOYMENT.md), [four-person demo](docs/DEMO_SCRIPT.md) and [actual test results](docs/TEST_REPORT.md).
 
 Historical forecast accuracy requires independent calibration and evaluation on verified KRS records. The miniature tank provides prototype telemetry only. Dam decisions require authorised operational review.
+
+The [original project brief](https://github.com/VARUNg4059/AquaForecast-KRS/blob/475bc96/README.md) records the stage-one objectives.

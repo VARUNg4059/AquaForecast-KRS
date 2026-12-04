@@ -11,6 +11,7 @@ import {
   getWeather,
   parseImport,
 } from "../../../lib/sources.mjs";
+import { HostedDatabaseError, needsHostedStorage, supabase, rpc } from "../../../lib/supabase.mjs";
 import { randomUUID } from "node:crypto";
 import { profileObservations } from "../../../lib/verified-profile.mjs";
 export const runtime = "nodejs";
@@ -93,13 +94,28 @@ export async function GET(req, ctx) {
       return reply({ error: "Unknown mode" }, 400);
     switch (p) {
       case "health":
-        return reply({
-          status: "ok",
-          storage:
-            process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY
-              ? "supabase"
-              : "local",
-        });
+        if (
+          needsHostedStorage() ||
+          (process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY)
+        ) {
+          try {
+            await supabase("planning_entries?select=id&limit=0");
+            if (needsHostedStorage())
+              await Promise.all([
+                supabase("aqua_source_cache?select=id&limit=0"),
+                rpc("aqua_device_snapshot", {
+                  dataset: "demo",
+                  operation: "iot/status",
+                  input: {},
+                  history_limit: 3,
+                }),
+              ]);
+            return reply({ status: "ok", storage: "supabase" });
+          } catch {
+            return reply({ status: "degraded", storage: "supabase" }, 503);
+          }
+        }
+        return reply({ status: "ok", storage: "local" });
       case "reservoirs":
         return reply([profile]);
       case "reservoirs/krs":
@@ -216,6 +232,8 @@ export async function POST(req, ctx) {
     }
     return reply(data);
   } catch (e) {
+    if (e instanceof HostedDatabaseError)
+      return reply({ error: "Hosted database unavailable" }, 503);
     return reply(
       {
         error:

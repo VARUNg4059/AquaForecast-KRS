@@ -98,15 +98,15 @@ test("cache deduplicates concurrent retrievals and preserves records after throt
   await syncSources("open-meteo");
   assert.equal(calls, 1);
   assert.equal(
-    getSources().find((s) => s.id === "open-meteo").status,
+    (await getSources()).find((s) => s.id === "open-meteo").status,
     "Connected",
   );
   const now = Date.now();
   t.mock.method(Date, "now", () => now + 86400000);
   mock.mock.mockImplementation(async () => new Response("", { status: 429 }));
   await syncSources("open-meteo");
-  assert.equal(getWeather().records.length, 1);
-  assert.equal(getWeather().status, "Stale cached data");
+  assert.equal((await getWeather()).records.length, 1);
+  assert.equal((await getWeather()).status, "Stale cached data");
 });
 test("network failures retry within a bound and remain visible", async (t) => {
   let calls = 0;
@@ -117,7 +117,7 @@ test("network failures retry within a bound and remain visible", async (t) => {
   await syncSources("open-meteo-archive");
   assert.equal(calls, 3);
   assert.equal(
-    getWeather("open-meteo-archive").status,
+    (await getWeather("open-meteo-archive")).status,
     "Temporarily unavailable",
   );
 });

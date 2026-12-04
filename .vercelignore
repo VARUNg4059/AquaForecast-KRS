@@ -1,0 +1,11 @@
+.git
+.env*
+.runtime
+*.zip
+.next
+.next-e2e
+node_modules
+test-results
+playwright-report
+firmware/**/config.h
+*.log
